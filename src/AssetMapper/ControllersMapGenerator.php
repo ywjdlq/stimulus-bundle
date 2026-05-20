@@ -66,7 +66,8 @@ class ControllersMapGenerator
         $finder = new Finder();
         $finder->in($this->controllerPaths)
             ->files()
-            ->name(self::FILENAME_REGEX);
+            ->name(self::FILENAME_REGEX)
+            ->sortByName();
 
         $controllersMap = [];
         foreach ($finder as $file) {
